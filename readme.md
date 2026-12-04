@@ -25,3 +25,16 @@ This repository contains a curated list of projects with links to their reposito
 
 Click on **Repo** to visit the project's GitHub repository.  
 Click on **Summary** to jump directly to the project summary or overview section within that repository.
+
+# ESP 8266 driver install guide:
+
+In arduino IDE: 
+
+1. V zgornjem meniju izberite File > Preferences (na macOS: Arduino IDE > Settings).
+2. Poiščite polje Additional boards manager URLs.
+3. V to polje prilepite naslednjo povezavo:
+https://arduino.esp8266.com/stable/package_esp8266com_index.json
+
+USB serial drivers: 
+Tutorial and explanation: https://github.com/tsvayer/nodemcu-esp8266-howto/blob/master/usb-uart-drivers.md
+Driver download: https://sparks.gogo.co.nz/ch340.html
