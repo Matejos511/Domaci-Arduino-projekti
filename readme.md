@@ -34,7 +34,8 @@ In arduino IDE:
 2. Poiščite polje Additional boards manager URLs.
 3. V to polje prilepite naslednjo povezavo:
 https://arduino.esp8266.com/stable/package_esp8266com_index.json
+4. Namestite datoteko v Library managerju.
 
-USB serial drivers: 
+### USB serial drivers: 
 Tutorial and explanation: https://github.com/tsvayer/nodemcu-esp8266-howto/blob/master/usb-uart-drivers.md
 Driver download: https://sparks.gogo.co.nz/ch340.html
