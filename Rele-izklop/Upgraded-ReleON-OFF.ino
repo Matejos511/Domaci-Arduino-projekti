@@ -3,6 +3,7 @@
 
   GPIO5 = rele
   GPIO4 = PC sense
+  A0    = analogni vhod
 
   Rele je ACTIVE LOW:
     LOW  = rele vklopljen
@@ -11,12 +12,15 @@
   Serial Monitor:
     ?  = pomoč
     S  = stanje PC sense
+    A  = stanje analognega vhoda A0
     R1 = ročni vklop releja
     R0 = ročni izklop releja
+    P  = en klik releja
 */
 
 const int relayPin   = 5;   // GPIO5
 const int pcSensePin = 4;   // GPIO4
+const int analogPin  = A0;  // Analogni vhod A0
 
 const unsigned long pressTime = 500;
 const unsigned long debounceMs = 1000;
@@ -97,7 +101,8 @@ void handleSerial() {
 
   String cmd = Serial.readStringUntil('\n');
 
-  cmd.trim();
+  cmd.trim();   
+  
   cmd.toUpperCase();
 
   if (cmd == "?") {
@@ -117,6 +122,18 @@ void handleSerial() {
     } else {
       Serial.println(" -> PC IZKLOPLJEN");
     }
+    Serial.print(state);
+  }
+  else if (cmd == "A") {
+
+    int rawVal = analogRead(analogPin);
+    float voltage = (rawVal / 1023.0) * 3.3;
+
+    Serial.print("Analog A0 = ");
+    Serial.print(rawVal);
+    Serial.print(" / 1023 (~");
+    Serial.print(voltage, 2);
+    Serial.println(" V)");
   }
   else if (cmd == "R1") {
 
@@ -144,7 +161,7 @@ void handleSerial() {
     Serial.print("Neznan ukaz: ");
     Serial.println(cmd);
 
-    Serial.println("Uporabi ?, S, R1, R0 ali P");
+    Serial.println("Uporabi ?, S, A, R1, R0 ali P");
   }
 }
 
@@ -160,6 +177,7 @@ void printHelp() {
   Serial.println("Ukazi:");
   Serial.println("  ?  - pomoc");
   Serial.println("  S  - stanje PC sense");
+  Serial.println("  A  - vrednost analognega vhoda A0");
   Serial.println("  R1 - rele ON");
   Serial.println("  R0 - rele OFF");
   Serial.println("  P  - en klik releja");
