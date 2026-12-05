@@ -1,7 +1,11 @@
 relayPin = 1;        // Pin za rele (active LOW)
 pcSensePin = 7;     // Pin, ki zazna 5V iz PC USB (preko delilnika!)
+A0 PIN ZA ANALOG READ
 
-Konzolna logika:
-S   pove kolišen nivo napetosti je zaznan.
-R0- izklopi rele
-R1 - vklopi rele
+Ukazi:
+  ?  - pomoc
+  S  - stanje PC sense
+  A  - vrednost analognega vhoda A0
+  R1 - rele ON
+  R0 - rele OFF
+  P  - en klik releja
